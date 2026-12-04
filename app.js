@@ -283,7 +283,7 @@
   };
   var STATUS_LABELS = {
     pending: "Pending — the school is reviewing it",
-    approved: "Approved — being prepared",
+    approved: "Approved — your certificate is ready, download it below",
     rejected: "Not approved — please contact the school",
     delivered: "Ready — the school will share the document with you"
   };
@@ -319,6 +319,10 @@
           "<p><span class=\"status-pill " + pillClass + "\">" + esc(r.status) + "</span></p>" +
           "<p>" + esc(STATUS_LABELS[r.status] || r.status) + "</p>" +
           "<p class=\"form-hint\">Requested on " + esc(fmtDate(r.requested_at)) + "</p>";
+        if (r.status === "approved" && r.document_url) {
+          statusResult.innerHTML +=
+            "<p style=\"margin-top:12px\"><a class=\"btn btn-primary\" href=\"" + esc(r.document_url) + "\" target=\"_blank\" rel=\"noopener\">📥 Download Certificate (PDF)</a></p>";
+        }
         statusResult.classList.remove("hidden");
       }).catch(function (err) {
         setMsg(statusMsg, "Could not check the status (" + (err.message || "network error") + "). Please try again.", "error");
