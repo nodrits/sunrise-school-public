@@ -131,7 +131,7 @@
   function submitAdmission(payload, triesLeft) {
     return sb("admissions", {
       method: "POST",
-      headers: headers({ Prefer: "return=representation" }),
+      headers: headers({ Prefer: "return=minimal" }),
       body: JSON.stringify(payload)
     }).catch(function (err) {
       // 409 = duplicate app_no (unique constraint) — regenerate and retry once.
@@ -242,7 +242,7 @@
         // Step 2: create the request for the principal to review.
         return sb("certificate_requests", {
           method: "POST",
-          headers: headers({ Prefer: "return=representation" }),
+          headers: headers({ Prefer: "return=minimal" }),
           body: JSON.stringify({
             student_id: student.student_id,
             student_name: student.student_name,
